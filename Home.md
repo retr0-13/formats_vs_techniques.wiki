@@ -1,67 +1,278 @@
-File formats, Techniques and Tools
-This table shows the various techniques that can be used in malicious documents to trigger code execution, and the file formats in which they can be embedded. The last row suggests tools that can detect and analyse each technique.
-
-Each technique is described below the table.
-
-This is work in progress, not all combinations have been thoroughly tested.
-
-File Format / Technique	VBA Macros	Excel 4 / XLM Macros	DDE	OLE Objects	Package OLE Objects	
-Remote Template
-
-(T1221)
-
-Remote OLE object	customUI (remote macro)
-Word 97-2003 (DOC)	X	-	X	X	X	X	X	?
-Word 2007+ (DOCX)	-	-	X	X	X	X	X	X
-Word 2007+ macro-enabled (DOCM)	X	-	X	X	X	X	X	X
-Excel 97-2003 (XLS)	X	X	X	X	X	?	X	?
-Excel 2007+ (XLSX)	-	?	X	X	X	?	X	X
-Excel 2007+ macro-enabled (XLSM)	X	X	X	X	X	?	X	X
-Excel 2007+ Binary
-
-(XLSB)
-
-X	X	X	X	X	?	X	X
-PowerPoint 97-2003 (PPT)	X	-	?	X	X	?	X	?
-PowerPoint 2007+ (PPTX)	-	-	?	X	X	?	X	X
-PowerPoint 2007+ macro-enabled (PPTM)	X	-	?	X	X	?	X	X
-RTF	-	-	X	X	X	X	X	?
-CSV	-	-	X	-	-	-	-	-
-SLK	-	X	X	-	-	-	-	-
-MHT (from Word)	X	?	?	X	X	?	?	?
-MHT (from Excel)	?	?	?	?	?	?	?	?
-Word 2003 XML	X	-	X	X	X	?	?	?
-Word 2016 XML	X	-	X	X	X	?	?	?
-Excel 2003 XML	?	?	?	?	?	?	?	?
-Publisher (PUB)	X	-	?	X	X	?	?	?
-Visio (VSDX)	X	-	?	?	?	?	?	?
-Tools	
-olevba
-
-mraptor
-
-ViperMonkey
-
-oledump
-
-olevba
-
-oledump
-
-XLMMacro Deobfuscator
-
-msodde	
-oleobj
-
-rtfobj
-
-oleobj
-
-rtfobj
-
-oleobj	oleobj	oleobj
-Techniques
-VBA Macros
+<p>This table shows the various techniques that can be used in malicious documents to trigger code execution, and the file formats in which they
+can be embedded. The last row suggests tools that can detect and analyze each technique.</p>
+<p>Each technique is described below the table.</p>
+<p>This is work in progress, not all combinations have been thoroughly tested.</p>
+<table role="table">
+<thead>
+<tr>
+<th><strong>File Format / Technique</strong></th>
+<th><strong>VBA Macros</strong></th>
+<th><strong>Excel 4 / XLM Macros</strong></th>
+<th><strong>DDE</strong></th>
+<th><strong>OLE Objects</strong></th>
+<th><strong>Package OLE Objects</strong></th>
+<th>
+<p><strong>Remote Template</strong></p>
+<p>(<a href="https://attack.mitre.org/techniques/T1221/" rel="nofollow">T1221</a>)</p>
+</th>
+<th><strong>Remote OLE object</strong></th>
+<th><strong>customUI (remote macro)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Word 97-2003 (DOC)</td>
+<td>X</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Word 2007+ (DOCX)</td>
+<td>-</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Word 2007+ macro-enabled (DOCM)</td>
+<td>X</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Excel 97-2003 (XLS)</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Excel 2007+ (XLSX)</td>
+<td>-</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>Excel 2007+ macro-enabled (XLSM)</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>
+<p>Excel 2007+ Binary</p>
+<p>(XLSB)</p>
+</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>PowerPoint 97-2003 (PPT)</td>
+<td>X</td>
+<td>-</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>?</td>
+</tr>
+<tr>
+<td>PowerPoint 2007+ (PPTX)</td>
+<td>-</td>
+<td>-</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>PowerPoint 2007+ macro-enabled (PPTM)</td>
+<td>X</td>
+<td>-</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+</tr>
+<tr>
+<td>RTF</td>
+<td>-</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>-</td>
+<td>-</td>
+<td>X</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>SLK</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>MHT (from Word)</td>
+<td>X</td>
+<td>?</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>MHT (from Excel)</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Word 2003 XML</td>
+<td>X</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Word 2016 XML</td>
+<td>X</td>
+<td>-</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Excel 2003 XML</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Publisher (PUB)</td>
+<td>X</td>
+<td>-</td>
+<td>?</td>
+<td>X</td>
+<td>X</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Visio (VSDX)</td>
+<td>X</td>
+<td>-</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>
+<p><a href="https://github.com/decalage2/oletools/wiki/olevba">olevba</a></p>
+<p><a href="https://github.com/decalage2/oletools/wiki/mraptor">mraptor</a></p>
+<p><a href="https://github.com/decalage2/ViperMonkey">ViperMonkey</a></p>
+<p><a href="https://blog.didierstevens.com/programs/oledump-py/" rel="nofollow">oledump</a></p>
+</td>
+<td>
+<p><a href="https://github.com/decalage2/oletools/wiki/olevba">olevba</a></p>
+<p><a href="https://blog.didierstevens.com/programs/oledump-py/" rel="nofollow">oledump</a></p>
+<p><a href="https://github.com/DissectMalware/XLMMacroDeobfuscator">XLMMacro Deobfuscator</a></p>
+</td>
+<td><a href="https://github.com/decalage2/oletools/wiki/msodde">msodde</a></td>
+<td>
+<p><a href="https://github.com/decalage2/oletools/wiki/oleobj">oleobj</a></p>
+<p><a href="https://github.com/decalage2/oletools/wiki/rtfobj">rtfobj</a></p>
+</td>
+<td>
+<p><a href="https://github.com/decalage2/oletools/wiki/oleobj">oleobj</a></p>
+<p><a href="https://github.com/decalage2/oletools/wiki/rtfobj">rtfobj</a></p>
+</td>
+<td><a href="https://github.com/decalage2/oletools/wiki/oleobj">oleobj</a></td>
+<td><a href="https://github.com/decalage2/oletools/wiki/oleobj">oleobj</a></td>
+<td><a href="https://github.com/decalage2/oletools/wiki/oleobj">oleobj</a></td>
+</tr>
+</tbody>
+</table>
+<h1>Techniques</h1>
+<h1>VBA Macros</h1>
 VBA (Visual Basic for Applications) is a programming language used to automate tasks in Microsoft Office applications since 1997. VBA macros may be embedded into Word documents, Excel spreadsheets, PowerPoint presentations, etc. A VBA macro can be triggered automatically when opening or closing a file (after clicking “Enable Content”), and it can execute any action on the system such as dropping a file, executing a command, calling any DLL or ActiveX object. In practice, a VBA macro is just as powerful as any EXE.
 
 More info: https://decalage.info/en/bheu2019
